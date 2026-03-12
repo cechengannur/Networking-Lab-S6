@@ -30,7 +30,7 @@ int main()
     serveraddr.sin_port=htons(port); //setting the port number of the server address to port
     serveraddr.sin_addr.s_addr=INADDR_ANY; //setting the IP address of the server address to INADDR_ANY
     bind(serversocket,(struct sockaddr*)&serveraddr,sizeof(serveraddr)); //binding the server address to the socket
-    bzero((char*)&clientaddr,sizeof(clientaddr)); //initializing the client address to zero
+    memset(&serveraddr, 0, sizeof(serveraddr)); //initializing the client address to zero
     len=sizeof(clientaddr); //storing the length of the client address in len
     listen(serversocket,5); //listening to the socket, 5 is the number of clients that can connect to the server
 
